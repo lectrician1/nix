@@ -7,7 +7,7 @@
       rootdisk = {
         type = "disk";
         # !! YOU MUST REPLACE THE PLACEHOLDER BELOW with the actual ID of your SSD (e.g., /dev/disk/by-id/ata-Crucial_SSD_123456) !!
-        device = "/dev/sda"; 
+        device = "/dev/sdb"; 
         
         content = {
           type = "gpt"; 
