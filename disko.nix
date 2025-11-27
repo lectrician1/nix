@@ -52,10 +52,20 @@
     zpool = {
       zroot = {
         type = "zpool";
-        # Define the VDEVs (Virtual Devices) that make up the pool. 
-        # In this case, the pool is fed by the partition named 'zfs_root' from the 'rootdisk'.
-        # This tells disko that 'zroot' is built from the partition we made earlier.
-        vdevs = [ { type = "disk"; disk = "rootdisk/zfs_root"; } ]; 
+
+        mode = {
+          topology = {
+            type = "topology";
+            vdev = [
+              {
+                # This syntax expects a disk called 'data1' with a gpt partition called 'zfs'.
+                members = [ "rootdisk/zfs_root" ];
+                # It's also possible to use the full path of the device or partition
+                # members = [ "/dev/disk/by-id/wwn-0x5000c500af8b2a14" ];
+              }
+            ];
+          };
+        };
         
 
         # Global ZFS Filesystem Options (applied to datasets unless overridden)
