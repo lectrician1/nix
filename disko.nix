@@ -7,7 +7,7 @@
       rootdisk = {
         type = "disk";
         # !! YOU MUST REPLACE THE PLACEHOLDER BELOW with the actual ID of your SSD (e.g., /dev/disk/by-id/ata-Crucial_SSD_123456) !!
-        device = "/dev/disk/by-id/SSD-ID-HERE"; 
+        device = "/dev/sda"; 
         
         content = {
           type = "gpt"; 
@@ -52,6 +52,12 @@
     zpool = {
       zroot = {
         type = "zpool";
+        options.cachefile = "none";
+        rootFsOptions = {
+          compression = "zstd";
+        };
+        
+        mountpoint = "/";
 
         mode = {
           topology = {
@@ -65,12 +71,6 @@
               }
             ];
           };
-        };
-        
-
-        # Global ZFS Filesystem Options (applied to datasets unless overridden)
-        rootFsOptions = {
-          compression = "zstd";
         };
         
         # --- DATASET DEFINITIONS (The actual filesystems for NixOS) ---
